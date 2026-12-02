@@ -145,6 +145,18 @@ const html = `<!doctype html>
   <p class="small"><a href="${esc(site.denomination_url)}" target="_blank" rel="noopener">United Pentecostal Church International</a></p>
   <p class="credit"><a href="${esc(site.credit_url)}" target="_blank" rel="noopener">${esc(site.credit_text)}</a></p>
 </footer>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", function (user) {
+      if (!user) {
+        window.netlifyIdentity.on("login", function () {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
 </body></html>`;
 
 const thanks = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thank you</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap narrow" style="padding:6rem 1rem;text-align:center"><h1>Thank you!</h1><p>Your message was sent. We will be in touch soon.</p><p><a class="btn" href="/">Back to home</a></p></main></body></html>`;

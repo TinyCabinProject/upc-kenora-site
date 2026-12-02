@@ -1,9 +1,15 @@
-# Decap CMS config. Backend: GitHub, authenticated through Netlify's built-in GitHub OAuth provider.
-# (Git Gateway / Netlify Identity is deprecated for new setups, so it is not used.)
+# Decap CMS config.
+# Backend: Netlify Identity + Git Gateway.
+# Git Gateway is deprecated for new setups (existing ones still work; security fixes only),
+# but it is the practical choice here: church editors sign in with email/password
+# (upckenora@gmail.com) and do not need a GitHub account or repo access.
+# Alternative (not used): GitHub backend + Netlify OAuth App — see README.
 backend:
-  name: github
-  repo: REPLACE-WITH-GITHUB-OWNER/upc-kenora-site   # <-- change after creating the GitHub repo
+  name: git-gateway
   branch: main
+  # Used only if you switch back to the GitHub backend:
+  # name: github
+  # repo: TinyCabinProject/upc-kenora-site
   commit_messages:
     create: "Add {{collection}} “{{slug}}”"
     update: "Update {{collection}} “{{slug}}”"
@@ -15,8 +21,8 @@ backend:
 publish_mode: simple
 media_folder: "src/images/uploads"
 public_folder: "/images/uploads"
-site_url: https://REPLACE-WITH-SITE.netlify.app
-display_url: https://REPLACE-WITH-SITE.netlify.app
+site_url: https://upckenora.netlify.app
+display_url: https://upckenora.netlify.app
 
 collections:
   - name: site
