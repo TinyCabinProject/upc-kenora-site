@@ -1,0 +1,122 @@
+# Decap CMS config. Backend: GitHub, authenticated through Netlify's built-in GitHub OAuth provider.
+# (Git Gateway / Netlify Identity is deprecated for new setups, so it is not used.)
+backend:
+  name: github
+  repo: REPLACE-WITH-GITHUB-OWNER/upc-kenora-site   # <-- change after creating the GitHub repo
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+
+# Uncomment for local editing: run `npx decap-server` then open /admin on the local site.
+# local_backend: true
+
+publish_mode: simple
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+site_url: https://REPLACE-WITH-SITE.netlify.app
+display_url: https://REPLACE-WITH-SITE.netlify.app
+
+collections:
+  - name: site
+    label: "Site Text & Settings"
+    files:
+      - name: general
+        label: "Header, Hero, Contact Details & Footer"
+        file: content/site.json
+        fields:
+          - {label: "Church Name", name: church_name, widget: string}
+          - {label: "Short Name", name: short_name, widget: string}
+          - {label: "Hero Headline", name: tagline, widget: string}
+          - {label: "Hero Sub-text", name: hero_text, widget: string}
+          - {label: "Hero Background Photo (optional)", name: hero_image, widget: image, required: false}
+          - {label: "Denomination Text", name: denomination_text, widget: string}
+          - {label: "Denomination Link", name: denomination_url, widget: string}
+          - {label: "Address Line 1", name: address_line1, widget: string}
+          - {label: "Address Line 2", name: address_line2, widget: string}
+          - {label: "Google Map Embed URL", name: map_embed_url, widget: string, hint: "Only change if the address changes."}
+          - {label: "Phone (as shown)", name: phone_display, widget: string}
+          - {label: "Phone (for tap-to-call, e.g. +18074672876)", name: phone_link, widget: string}
+          - {label: "Email", name: email, widget: string}
+          - {label: "Facebook Link", name: facebook_url, widget: string}
+          - {label: "Facebook Link Label", name: facebook_label, widget: string}
+          - {label: "Footer Text", name: footer_text, widget: string}
+          - {label: "Footer Credit Text", name: credit_text, widget: string}
+          - {label: "Footer Credit Link", name: credit_url, widget: string}
+      - name: services
+        label: "Service Times"
+        file: content/services.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Intro", name: intro, widget: text}
+          - label: "Services"
+            name: services
+            widget: list
+            fields:
+              - {label: "Day", name: day, widget: string}
+              - {label: "Time", name: time, widget: string}
+      - name: events_section
+        label: "Special Events Section Text"
+        file: content/events-section.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Intro", name: intro, widget: text}
+          - {label: "Text When No Events", name: empty_text, widget: string}
+      - name: about
+        label: "About Us"
+        file: content/about.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Text", name: body, widget: text}
+          - {label: "Photo (optional)", name: image, widget: image, required: false}
+      - name: giving
+        label: "Giving"
+        file: content/giving.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Text", name: body, widget: text}
+          - {label: "e-Transfer Email", name: etransfer_email, widget: string}
+      - name: contact
+        label: "Contact Us"
+        file: content/contact.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Intro", name: intro, widget: text}
+          - {label: "Pastor Line", name: pastor_line, widget: string}
+
+  - name: events
+    label: "Special Events"
+    label_singular: "Event"
+    folder: content/events
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "Date & Time", name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss.SSSZ", date_format: "MMMM D, YYYY", time_format: "h:mm a"}
+      - {label: "Description", name: body, widget: markdown}
+      - {label: "Picture (optional)", name: image, widget: image, required: false}
+      - {label: "Sample event (delete this event once you add real ones)", name: sample, widget: boolean, default: false, required: false}
+
+  - name: gallery
+    label: "Photo Gallery"
+    files:
+      - name: gallery
+        label: "Gallery"
+        file: content/gallery.json
+        fields:
+          - {label: "Section Title", name: title, widget: string}
+          - {label: "Intro", name: intro, widget: text}
+          - {label: "Text When No Photos", name: empty_text, widget: string}
+          - label: "Photos"
+            name: photos
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - {label: "Photo", name: image, widget: image}
+              - {label: "Caption", name: caption, widget: string, required: false}
