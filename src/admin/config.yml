@@ -41,7 +41,6 @@ collections:
           - {label: "Denomination Link", name: denomination_url, widget: string}
           - {label: "Address Line 1", name: address_line1, widget: string}
           - {label: "Address Line 2", name: address_line2, widget: string}
-          - {label: "Google Map Embed URL", name: map_embed_url, widget: string, hint: "Only change if the address changes."}
           - {label: "Phone (as shown)", name: phone_display, widget: string}
           - {label: "Phone (for tap-to-call, e.g. +18074672876)", name: phone_link, widget: string}
           - {label: "Email", name: email, widget: string}
@@ -50,6 +49,7 @@ collections:
           - {label: "Footer Text", name: footer_text, widget: string}
           - {label: "Footer Credit Text", name: credit_text, widget: string}
           - {label: "Footer Credit Link", name: credit_url, widget: string}
+          - {label: "Church Login Link Label", name: login_label, widget: string, hint: "Discreet footer link to /admin/ so the church can sign in and edit the site."}
       - name: services
         label: "Service Times"
         file: content/services.json
@@ -109,10 +109,70 @@ collections:
       - {label: "Picture (optional)", name: image, widget: image, required: false}
       - {label: "Sample event (delete this event once you add real ones)", name: sample, widget: boolean, default: false, required: false}
 
+
+  - name: pages
+    label: "Pages"
+    label_singular: "Page"
+    folder: content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["menu_order", "title"]
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "URL slug (optional)", name: slug, widget: string, required: false, hint: "The page address, e.g. ministries for /ministries/. Leave blank to use the title."}
+      - {label: "Show in the top menu", name: show_in_menu, widget: boolean, default: true}
+      - {label: "Menu order", name: menu_order, widget: number, default: 10, value_type: int, hint: "Lower numbers appear first among your custom pages."}
+      - {label: "Cover photo (optional)", name: cover_image, widget: image, required: false}
+      - {label: "Page content", name: body, widget: markdown}
+      - label: "Picture gallery (optional)"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - {label: "Photo", name: image, widget: image}
+          - {label: "Caption", name: caption, widget: string, required: false}
+      - {label: "Sample page (delete this page once you add real ones)", name: sample, widget: boolean, default: false, required: false}
+
   - name: gallery
     label: "Photo Gallery"
     files:
-      - name: gallery
+    
+  - name: pages
+    label: "Pages"
+    label_singular: "Page"
+    folder: content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["menu_order", "title"]
+    fields:
+      - {label: "Title", name: title, widget: string}
+      - {label: "URL slug (optional)", name: slug, widget: string, required: false, hint: "The page address, e.g. ministries for /ministries/. Leave blank to use the title."}
+      - {label: "Show in the top menu", name: show_in_menu, widget: boolean, default: true}
+      - {label: "Menu order", name: menu_order, widget: number, default: 10, value_type: int, hint: "Lower numbers appear first among your custom pages."}
+      - {label: "Cover photo (optional)", name: cover_image, widget: image, required: false}
+      - {label: "Page content", name: body, widget: markdown}
+      - label: "Picture gallery (optional)"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - {label: "Photo", name: image, widget: image}
+          - {label: "Caption", name: caption, widget: string, required: false}
+      - {label: "Sample page (delete this page once you add real ones)", name: sample, widget: boolean, default: false, required: false}
+
+  - name: gallery
         label: "Gallery"
         file: content/gallery.json
         fields:

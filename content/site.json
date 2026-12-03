@@ -3,12 +3,11 @@
   "short_name": "UPC of Kenora",
   "tagline": "You are welcome here.",
   "hero_text": "Join us for worship in Kenora, Ontario.",
-  "hero_image": "",
+  "hero_image": "/images/uploads/church-building.jpg",
   "denomination_text": "We are part of United Pentecostal Church International.",
   "denomination_url": "https://www.upci.org/",
   "address_line1": "409 Sixth St S",
   "address_line2": "Kenora, ON P9N 1N2",
-  "map_embed_url": "https://www.google.com/maps?q=409+Sixth+St+S,+Kenora,+ON+P9N+1N2&output=embed",
   "phone_display": "807-467-2876",
   "phone_link": "+18074672876",
   "email": "upckenora@gmail.com",
@@ -16,5 +15,6 @@
   "facebook_label": "UPC of Kenora on Facebook",
   "footer_text": "© United Pentecostal Church of Kenora. All are welcome.",
   "credit_text": "Website by Template House",
-  "credit_url": "https://templatehouse.ca"
+  "credit_url": "https://templatehouse.ca",
+  "login_label": "Church Login"
 }

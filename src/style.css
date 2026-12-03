@@ -44,3 +44,20 @@ footer{background:var(--burg-d);color:#f3e3c3;text-align:center;padding:2.2rem 1
 footer a{color:#f0d9a8}footer p{margin:.3rem 0}footer .small{color:#d9c6a2}
 .credit{font:.8rem "Segoe UI",sans-serif;margin-top:1rem!important;opacity:.85}
 @media(max-width:720px){body{font-size:17px}.contact-grid,.about:has(.about-img){grid-template-columns:1fr}section{padding:3rem 1rem}.hero{padding:3.5rem 1rem}.nav{justify-content:center}}
+
+.visit-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;align-items:start}
+.visit-grid .addr{font-size:1.15rem;margin:0 0 1rem}
+.church-login{margin-top:.9rem!important;font:.75rem "Segoe UI",system-ui,sans-serif;opacity:.55}
+.church-login a{color:#d9c6a2;text-decoration:none}
+.church-login a:hover{color:#fff;text-decoration:underline}
+.page-hero{background:linear-gradient(135deg,var(--burg-d),var(--burgundy) 60%,#8a3a2a) center/cover;color:#fff;text-align:center;padding:3.5rem 1.2rem 3rem}
+.page-hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:.3em 0}
+.page-hero .badge{background:var(--sand);color:var(--burg-d)}
+.page-body{max-width:760px;padding:2.5rem 1.2rem 4rem}
+.page-body h2,.page-body h3{margin-top:1.8rem}
+.page-body h2::after{display:none}
+.page-body img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.page-body blockquote{border-left:4px solid var(--gold);margin:1.2rem 0;padding:.6rem 1rem;background:var(--sand);color:#5b4a4c}
+.page-body ul,.page-body ol{padding-left:1.3rem}
+.page-gallery{margin-top:2.2rem}
+@media(max-width:720px){.visit-grid{grid-template-columns:1fr}}

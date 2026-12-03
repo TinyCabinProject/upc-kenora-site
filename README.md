@@ -62,9 +62,19 @@ Do this in the box browser (app.netlify.com) or on the phone, on the new site:
 
 ## What the church can edit at /admin
 
-- **Site Text & Settings**: header/hero (including an optional hero photo), contact details, Facebook link, footer text, and the “Website by Template House” credit (text + link), Service Times, Special Events section text, About Us (text + optional photo), Giving, and Contact Us.
+- **Site Text & Settings**: header/hero (including the hero photo of the church building — you can replace it), contact details, Facebook link, footer text, the “Website by Template House” credit (text + link), the discreet footer **Church Login** label, Service Times, Special Events section text, About Us (text + optional photo), Giving, and Contact Us. Changing the street address in these settings also updates the Visit Us map and the Get directions link (no separate map URL to edit).
+- **Pages**: add, edit, or delete full pages (for example Ministries, Youth, or Sunday School). Each page can have a title, optional URL slug, a cover photo, written content (with pictures in the text), and an optional picture gallery. Tick **Show in the top menu** and set **Menu order** to control the navigation. The seeded **Ministries** page is a marked sample — open Pages and delete or replace it.
 - **Special Events**: add / edit / delete with title, date & time, description, and an optional picture. The seeded event “Your next event here” is a marked sample — open Special Events and delete it. Past events (over 1 day old) drop off the site on the next rebuild.
 - **Photo Gallery**: add photos from a computer or phone, with captions; reorder or delete.
+
+### How to add a page
+
+1. Sign in at `/admin/` (use the Church Login link in the footer, or go to `/admin/` directly).
+2. Open **Pages** → **New Page**.
+3. Enter a title. Optionally set a URL slug (for example `youth` becomes `/youth/`). If you leave the slug blank, the title is used.
+4. Write the page in the content box. You can add headings, lists, links, and photos there. Optionally add a cover photo and a picture gallery.
+5. Leave **Show in the top menu** on if you want a link in the header. **Menu order** controls where it sits among your custom pages (lower numbers first).
+6. Click **Publish**. The live site updates after the rebuild (about a minute).
 
 ## Local preview
 
@@ -72,6 +82,8 @@ Do this in the box browser (app.netlify.com) or on the phone, on the new site:
 
 ## Notes
 
-- The hero uses a colour gradient until a photo is uploaded in /admin → Header, Hero… → Hero Background Photo.
+- The hero uses a photo of the church building (with a dark burgundy overlay so the text stays readable). Replace it anytime in /admin → Header, Hero… → Hero Background Photo.
 - The tap-to-call number is stored separately (`+18074672876`) from the displayed number.
-- The map uses a Google Maps embed URL for the church address.
+- The Visit Us map and Get directions link are built automatically from the church address in Site Text & Settings. Change the address there and both update on the next publish.
+- A discreet Church Login link in the footer goes to `/admin/`. Its label is editable in the same footer settings. Invite both `upckenora@gmail.com` and `adamakmartens@gmail.com` as Identity users so the church and Adam can sign in.
+- The Netlify Identity sign-in modal’s “Coded by Netlify” logo/link is hidden with CSS injected into the widget iframe. There is no “Powered by Netlify” badge on the site itself.
