@@ -171,7 +171,7 @@ const pages = fs.existsSync(pageDir) ? fs.readdirSync(pageDir).filter(f => f.end
 const seed = {site, homepage, events, gallery, pages, seo};
 
 (async () => {
-  const {createRenderer, robotsTxt, sitemapXml} = await import('./lib/render.mjs');
+  const {createRenderer, robotsTxt} = await import('./lib/render.mjs');
   const r = createRenderer(seed);
   const out = path.join(__dirname, 'public');
   fs.rmSync(out, {recursive: true, force: true});
@@ -186,7 +186,6 @@ const seed = {site, homepage, events, gallery, pages, seo};
   // The homepage and custom pages are served live by netlify/functions/site.mjs; thanks.html stays static.
   fs.writeFileSync(path.join(out, 'thanks.html'), r.thanks());
   fs.writeFileSync(path.join(out, 'robots.txt'), robotsTxt(seed));
-  fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemapXml(seed));
   // Netlify Forms are detected from static HTML at deploy time. The homepage is rendered by a
   // function, so keep a hidden copy of the contact form here so submissions keep working.
   fs.writeFileSync(path.join(out, 'forms.html'), `<!doctype html><html><head><meta name="robots" content="noindex"><title>Forms</title></head><body>

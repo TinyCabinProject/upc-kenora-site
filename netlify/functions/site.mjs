@@ -12,10 +12,12 @@ export default async function handler(req) {
   try { r = renderPath(content, url.pathname); }
   catch (e) { console.error('site render', e && e.message); r = renderPath(mergeContent(SEED, {}), url.pathname); }
   if (r.redirect) return new Response(null, { status: 301, headers: { location: r.redirect } });
-  return new Response(req.method === 'HEAD' ? null : r.html, {
+  const type = r.type || 'text/html; charset=utf-8';
+  const body = r.body != null ? r.body : r.html;
+  return new Response(req.method === 'HEAD' ? null : body, {
     status: r.status,
     headers: {
-      'content-type': 'text/html; charset=utf-8',
+      'content-type': type,
       'cache-control': 'public, max-age=0, must-revalidate',
       'netlify-cdn-cache-control': 'no-store',
     },
@@ -24,7 +26,7 @@ export default async function handler(req) {
 
 export const config = {
   path: ['/', '/*'],
-  excludedPath: ['/api/*', '/staff', '/staff/*', '/staff-login', '/staff-login/*', '/admin', '/admin/*', '/images/*', '/.netlify/*', '/robots.txt', '/sitemap.xml'],
+  excludedPath: ['/api/*', '/staff', '/staff/*', '/staff-login', '/staff-login/*', '/admin', '/admin/*', '/images/*', '/.netlify/*', '/robots.txt'],
   method: ['GET'],
   preferStatic: true,
 };

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { req, resetStores } from './helpers.mjs';
+import { req, resetStores, login } from './helpers.mjs';
 import {
   createRenderer, renderPath, churchJsonLd, robotsTxt, sitemapXml, homeTitle, defaultMetaDescription,
 } from '../lib/render.mjs';
@@ -83,20 +83,35 @@ test('google-site-verification is omitted until set, then rendered as a meta tag
   assert.match(withToken, /<meta name="google-site-verification" content="abc-verify-token">/);
 });
 
-test('robots.txt allows all and points at the sitemap; sitemap lists live public pages only', () => {
+test('robots.txt allows all and points at the sitemap; the site function serves a live sitemap', async () => {
   const c = seed();
   const robots = robotsTxt(c);
   assert.equal(robots, 'User-agent: *\nAllow: /\n\nSitemap: https://upckenora.netlify.app/sitemap.xml\n');
-  const xml = sitemapXml(c);
+  assert.ok(fs.existsSync(new URL('../public/robots.txt', import.meta.url)));
+  assert.equal(fs.readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8'), robots);
+  assert.ok(!fs.existsSync(new URL('../public/sitemap.xml', import.meta.url)), 'sitemap is served by the site function, not a frozen static file');
+  const res = await siteFn(req('/sitemap.xml'));
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /application\/xml/);
+  const xml = await res.text();
   assert.match(xml, /<loc>https:\/\/upckenora\.netlify\.app\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/upckenora\.netlify\.app\/ministries\/<\/loc>/);
   assert.doesNotMatch(xml, /thanks|staff|admin|robots/);
-  assert.ok(fs.existsSync(new URL('../public/robots.txt', import.meta.url)));
-  assert.ok(fs.existsSync(new URL('../public/sitemap.xml', import.meta.url)));
-  assert.equal(fs.readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8'), robots);
-  assert.equal(fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8'), xml);
   const hidden = sitemapXml({ ...c, pages: c.pages.map((p) => ({ ...p, visible: false })) });
   assert.doesNotMatch(hidden, /ministries/);
+  assert.match(hidden, /<loc>https:\/\/upckenora\.netlify\.app\/<\/loc>/);
+});
+
+
+test('live sitemap omits pages hidden in the Church Login', async () => {
+  const content = (await import('../netlify/functions/content-api.mjs')).default;
+  const admin = await login('adam@calvarykenora.ca');
+  const r = await content(req('/api/content', { method: 'POST', cookie: admin, body: { editor: 'layout', data: { pages: [{ slug: 'ministries', visible: false }] } } }));
+  assert.equal(r.status, 200);
+  const xml = await (await siteFn(req('/sitemap.xml'))).text();
+  assert.doesNotMatch(xml, /ministries/);
+  assert.match(xml, /<loc>https:\/\/upckenora\.netlify\.app\/<\/loc>/);
+  assert.equal((await siteFn(req('/ministries/'))).status, 404);
 });
 
 test('JSON-LD and titles use only provided content, and a custom SEO description wins', () => {
