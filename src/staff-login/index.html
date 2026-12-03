@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Church Login — UPC of Kenora</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.sl{max-width:520px;margin:0 auto;padding:3.5rem 1.2rem 4.5rem}
+.sl h1{color:var(--burgundy);margin:0 0 .3rem;font-size:2rem}
+.sl .lead{margin:0 0 1.6rem;color:#5b4a4c}
+.sl .card{background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.09);border-top:4px solid var(--gold);padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.sl .hint{margin:0;font:1rem "Segoe UI",system-ui,sans-serif;color:#5b4a4c}
+.sl .err{margin:0;padding:.7rem .9rem;border-radius:8px;background:#fbe9ea;border:1px solid #e3b3b8;color:#6b1f2a;font:1rem "Segoe UI",system-ui,sans-serif}
+.sl .ok{margin:0;font:1rem "Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.5}
+.sl .setup{margin:0;padding:1rem;border-radius:8px;background:var(--sand);font:1.05rem "Segoe UI",system-ui,sans-serif;color:var(--burg-d)}
+.sl label{display:block;font:600 .9rem "Segoe UI",sans-serif}
+.sl input,.sl textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem;border:1px solid #cdbba0;border-radius:6px;font:inherit;background:#fff}
+.sl .or{display:flex;align-items:center;gap:12px;margin:.3rem 0 0;font:.8rem "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a6a}
+.sl .or:before,.sl .or:after{content:"";flex:1;height:1px;background:#e0d3bd}
+.sl .gbtn{min-height:44px}
+.sl .btn{align-self:flex-start}
+.sl [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">UPC of Kenora</a><nav><a href="/">Back to the website</a></nav></header>
+<main class="sl">
+  <h1>Church Login</h1>
+  <p class="lead">Sign in to update the church website.</p>
+  <div class="card" id="sl-card">
+    <p class="hint" id="sl-status">Loading sign-in&hellip;</p>
+    <p class="setup" id="sl-setup" hidden>Sign-in is being set up. Please check back soon.</p>
+    <div class="gbtn" id="sl-gbtn"></div>
+    <p class="err" id="sl-err" role="alert" hidden></p>
+    <div id="sl-req" hidden>
+      <p class="ok" id="sl-req-msg"></p>
+      <label>Note for the pastor <span style="font-weight:400;opacity:.7">(optional)</span><textarea id="sl-note" rows="3" maxlength="300" placeholder="Your name and what you help with at church"></textarea></label>
+      <p><button class="btn" type="button" id="sl-req-btn">Request access</button></p>
+    </div>
+    <p class="ok" id="sl-done" hidden></p>
+    <div id="sl-email" hidden>
+      <p class="or">or</p>
+      <label>Email<input type="email" id="sl-email-input" autocomplete="email"></label>
+      <p><button class="btn" type="button" id="sl-email-btn">Email me a sign-in link</button></p>
+      <p class="ok" id="sl-email-done" hidden></p>
+    </div>
+  </div>
+</main>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var lastCredential = null;
+  function err(t){ var e = $('sl-err'); e.textContent = t; e.hidden = !t; }
+  function post(path, data){
+    return fetch(path, {method:'POST', credentials:'same-origin', headers:{'content-type':'application/json'}, body: JSON.stringify(data||{})})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ j._status = r.status; return j; }); });
+  }
+  function onCredential(resp){
+    err(''); lastCredential = resp.credential;
+    $('sl-status').textContent = 'Checking your access\u2026';
+    post('/api/staff/login', {credential: resp.credential}).then(function(j){
+      if (j.ok) { location.replace('/staff/'); return; }
+      $('sl-status').textContent = '';
+      if (j.error === 'not_staff') {
+        $('sl-req-msg').textContent = (j.email || 'This account') + ' doesn\u2019t have access yet. You can ask for it below, and you\u2019ll be able to sign in once it\u2019s approved.';
+        $('sl-req').hidden = false;
+      } else if (j.error === 'not_set_up') {
+        $('sl-setup').hidden = false;
+      } else {
+        err('Sign-in didn\u2019t work. Please try again.');
+      }
+    }).catch(function(){ err('Sign-in didn\u2019t work. Please check your connection and try again.'); });
+  }
+  $('sl-req-btn').addEventListener('click', function(){
+    if (!lastCredential) return;
+    this.disabled = true;
+    post('/api/staff/request', {credential: lastCredential, note: $('sl-note').value}).then(function(j){
+      $('sl-req').hidden = true;
+      if (j.ok) { $('sl-done').textContent = 'Thanks! Your request was sent. You\u2019ll be able to sign in once it\u2019s approved.'; $('sl-done').hidden = false; }
+      else { err('The request couldn\u2019t be sent. Please sign in with Google again and retry.'); }
+    });
+  });
+  function waitForGoogle(cb, n){ if (window.google && google.accounts && google.accounts.id) cb(); else if ((n||0) < 100) setTimeout(function(){ waitForGoogle(cb, (n||0)+1); }, 100); else err('Google sign-in couldn\u2019t load. Please refresh the page.'); }
+  fetch('/api/staff/me', {credentials:'same-origin'}).then(function(r){ if (r.status === 200) location.replace('/staff/'); }).catch(function(){});
+  if (new URLSearchParams(location.search).get('error') === 'link') err('That sign-in link expired or is not valid. Please request a new one.');
+  function setupEmail(){
+    $('sl-email').hidden = false;
+    $('sl-email-btn').addEventListener('click', function(){
+      var btn = this, done = $('sl-email-done');
+      err(''); done.hidden = true; btn.disabled = true;
+      post('/api/staff/email-link', {email: $('sl-email-input').value}).then(function(j){
+        btn.disabled = false;
+        if (j && j.ok) { done.textContent = 'If that email has access, a sign-in link is on its way.'; done.hidden = false; }
+        else if (j && j.error === 'bad_email') err('Please enter a valid email address.');
+        else err('The sign-in link couldn\u2019t be sent. Please try again.');
+      }).catch(function(){ btn.disabled = false; err('The sign-in link couldn\u2019t be sent. Please try again.'); });
+    });
+  }
+  fetch('/api/staff/config').then(function(r){ return r.json(); }).then(function(c){
+    if (c.emailLogin) setupEmail();
+    if (!c.ready || !c.clientId) {
+      $('sl-status').textContent = '';
+      if (!c.emailLogin) $('sl-setup').hidden = false;
+      return;
+    }
+    waitForGoogle(function(){
+      google.accounts.id.initialize({client_id: c.clientId, callback: onCredential, auto_select: false, ux_mode: 'popup', use_fedcm_for_prompt: true});
+      google.accounts.id.renderButton($('sl-gbtn'), {theme:'outline', size:'large', shape:'pill', text:'signin_with', logo_alignment:'left'});
+      $('sl-status').textContent = '';
+    });
+  }).catch(function(){ $('sl-status').textContent = ''; $('sl-setup').hidden = false; });
+})();
+</script>
+</body>
+</html>

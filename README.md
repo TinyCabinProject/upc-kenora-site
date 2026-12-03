@@ -88,3 +88,16 @@ Do this in the box browser (app.netlify.com) or on the phone, on the new site:
 - The Visit Us map and Get directions link are built automatically from the church address in Site Text & Settings. Change the address there and both update on the next publish.
 - A discreet Church Login link in the footer goes to `/admin/`. Its label is editable in Church Details & Footer. Invite both `upckenora@gmail.com` and `adamakmartens@gmail.com` as Identity users so the church and Adam can sign in.
 - Netlify injects a “Powered by Netlify” badge (`#nl-badge-frame`, from `/.netlify/scripts/hud?variant=public`) on this Free-plan site. The site hides that frame with CSS and a small script. To turn the badge off in Netlify (no redeploy needed, but the setting may be locked on the Free plan until the project is on Personal or Pro): **Project configuration → General → Powered by Netlify badge**, then turn it off and save. The Identity sign-in modal’s “Coded by Netlify” logo is also hidden.
+
+## Church Login (staff portal, Dec 2026)
+
+A simple copy of Calvary's staff portal, made for UPC. The footer "Church Login" link goes to `/staff-login/`.
+
+- `/staff-login/` (static, `src/staff-login/index.html`): "Sign in with Google" (Google Identity Services). The client ID comes from `GET /api/staff/config` (Netlify env `GOOGLE_CLIENT_ID`). Until `GOOGLE_CLIENT_ID` and `SESSION_SECRET` are set, it says "Sign-in is being set up." Unknown Google accounts can **Request access**.
+- `/staff/`: the dashboard, served only to signed-in staff by `netlify/functions/staff-page.mjs` (template `netlify/staff/templates/portal.html`). Panels: **Show on website** (tick sections/pages on or off, reorder, add Events / Gallery / Recent Messages), Church details and service times, Welcome / About / Giving, Special events, Photo gallery, Pages, Recent Messages (Facebook Page), and **Manage staff** (admins: approve requests, tick what each person can change).
+- API: `netlify/functions/staff-api.mjs` (`/api/staff/*`), `content-api.mjs` (`GET` public / `POST {editor,data}` with session + permission), `images.mjs` (`/api/images`, uploads stored in Netlify Blobs `site-images`).
+- Live pages: `netlify/functions/site.mjs` renders `/` and `/<page>/` with `lib/render.mjs` from the repo content (seed, written by `build.js` to `netlify/generated/`) plus portal edits (Netlify Blobs store `site-content`, one key per area: site, homepage, events, gallery, pages). Edits are live immediately, no commit or rebuild. If Blobs is unreachable the seed is shown.
+- Staff list + requests: Blobs store `staff-portal`, keys `staff` and `requests`. Seed: `netlify/staff/data/staff.json` (adam@calvarykenora.ca and upckenora@gmail.com, both admins).
+- Env (Netlify project `upckenora`): `GOOGLE_CLIENT_ID`, `SESSION_SECRET` (secret, 32+ chars; changing it signs everyone out). Optional: `RESEND_API_KEY` + `STAFF_FROM_EMAIL` (an address on a domain verified in Resend) turn on "Email me a sign-in link"; hidden otherwise.
+- `/admin` (Decap CMS) still works as a fallback but is no longer linked. Once an area has been saved in the Church Login, the Church Login copy wins for that area and Decap edits to it no longer show.
+- Tests: `npm install && npm test`.

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Church Login — UPC of Kenora</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--cream)}
+.pt{max-width:920px;margin:0 auto;padding:2rem 1rem 4rem;font-family:"Segoe UI",system-ui,sans-serif;font-size:16px}
+.pt h1{font-family:Georgia,serif;color:var(--burgundy);margin:0;font-size:2rem}
+.pt .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1.4rem}
+.pt .who{color:#5b4a4c;margin:.2rem 0 0}
+.pt .panel{background:#fff;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.08);margin:0 0 1rem;border-left:4px solid var(--gold);overflow:hidden}
+.pt .panel>summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font:700 1.15rem Georgia,serif;color:var(--burgundy);display:flex;justify-content:space-between;align-items:center}
+.pt .panel>summary::-webkit-details-marker{display:none}
+.pt .panel>summary:after{content:"+";font:400 1.5rem "Segoe UI",sans-serif;color:var(--gold)}
+.pt .panel[open]>summary:after{content:"\2212"}
+.pt .panel .body{padding:0 1.2rem 1.2rem}
+.pt .desc{color:#6b5b5d;margin:0 0 1rem}
+.pt label.f{display:block;font-weight:600;font-size:.9rem;margin:0 0 .9rem;color:var(--ink)}
+.pt label.f input[type=text],.pt label.f input[type=email],.pt label.f input[type=url],.pt label.f input[type=datetime-local],.pt label.f textarea{display:block;width:100%;margin-top:.3rem;padding:.6rem;border:1px solid #cdbba0;border-radius:6px;font:inherit;font-weight:400;background:#fff}
+.pt textarea{min-height:110px;resize:vertical}
+.pt .row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.pt .row>*{flex:1;min-width:140px}
+.pt .item{border:1px solid #eadfcd;border-radius:10px;padding:.9rem;margin:0 0 .8rem;background:#fffdf9}
+.pt .item.off,.pt .vis.off{opacity:.55}
+.pt .chk{display:flex;align-items:center;gap:.5rem;font-weight:600;margin:.2rem 0 .6rem;cursor:pointer}
+.pt .chk input{width:20px;height:20px;accent-color:var(--burgundy)}
+.pt .vis{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid #eadfcd;border-radius:8px;margin:0 0 .45rem;background:#fffdf9}
+.pt .vis .name{flex:1}
+.pt .vis small{color:#8a7a6a}
+.pt .btn{font-size:.95rem;padding:.6rem 1.2rem}
+.pt .btn.sec{background:#fff;color:var(--burgundy);border:1px solid var(--burgundy)}
+.pt .btn.mini{padding:.3rem .65rem;font-size:.85rem}
+.pt .btn.del{background:#fff;color:#9b2c2c;border:1px solid #d9a3a3}
+.pt .actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+.pt .msg{font-size:.95rem}
+.pt .msg.ok{color:#2f6b2f}.pt .msg.bad{color:#9b2c2c}
+.pt .img{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 .9rem}
+.pt .img img{max-width:160px;max-height:110px;border-radius:6px;object-fit:cover;border:1px solid #eadfcd}
+.pt .img .none{color:#8a7a6a;font-size:.9rem}
+.pt .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+.pt .grid .ph{border:1px solid #eadfcd;border-radius:8px;padding:.5rem;background:#fffdf9}
+.pt .grid img{width:100%;height:110px;object-fit:cover;border-radius:6px}
+.pt .grid input{width:100%;padding:.4rem;border:1px solid #cdbba0;border-radius:6px;margin:.4rem 0;font:inherit;font-size:.85rem}
+.pt .perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.2rem .8rem;margin:.4rem 0 .8rem}
+.pt .perms .chk{font-weight:400}
+.pt .tag{display:inline-block;font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:var(--sand);color:var(--burg-d);margin-left:.4rem;font-weight:600}
+.pt [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">UPC of Kenora</a><nav><a href="/" target="_blank" rel="noopener">View website</a></nav></header>
+<main class="pt">
+  <div class="top">
+    <div><h1>Church Login</h1><p class="who" id="who">Loading&hellip;</p></div>
+    <button class="btn sec" type="button" id="logout">Sign out</button>
+  </div>
+  <p class="msg bad" id="loaderr" hidden></p>
+  <div id="panels"></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var me = null, content = null;
+  var $ = function(id){ return document.getElementById(id); };
+  function h(tag, attrs, kids){
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') el.textContent = v;
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = !!v;
+      else if (k.slice(0,2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(function(c){ if (c != null) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function api(path, opts){
+    opts = opts || {};
+    return fetch(path, {method: opts.method || 'GET', credentials: 'same-origin', headers: opts.body !== undefined ? {'content-type': opts.ctype || 'application/json'} : {}, body: opts.body === undefined ? undefined : (opts.ctype ? opts.body : JSON.stringify(opts.body))})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._status = r.status; return j; }); });
+  }
+  var ERR = {
+    bad_email: 'Please check the email address.', bad_link: 'Links must start with https://', not_facebook: 'That needs to be a facebook.com link.',
+    bad_image: 'That picture could not be used. Please upload it again.', event_title_required: 'Every event needs a title.', bad_date: 'Please check the event date.',
+    page_title_required: 'Every page needs a title.', forbidden: 'You don\u2019t have permission to change this.', not_signed_in: 'You were signed out. Please sign in again.',
+    need_one_admin: 'There must always be at least one admin.', cannot_remove_own_admin: 'You can\u2019t remove your own admin access.', email_in_use: 'That email is already on the staff list.',
+    too_large: 'That picture is too big.', unsupported_type: 'Please use a JPG, PNG or WebP picture.'
+  };
+  function errText(j){ return ERR[j && j.error] || 'Something went wrong. Please try again.'; }
+  function status(){ return h('span', {'class': 'msg'}); }
+  function show(el, ok, text){ el.className = 'msg ' + (ok ? 'ok' : 'bad'); el.textContent = text; if (ok) setTimeout(function(){ if (el.textContent === text) el.textContent = ''; }, 4000); }
+  function save(editor, data, msgEl, btn){
+    if (btn) btn.disabled = true;
+    msgEl.className = 'msg'; msgEl.textContent = 'Saving\u2026';
+    return api('/api/content', {method: 'POST', body: {editor: editor, data: data}}).then(function(j){
+      if (btn) btn.disabled = false;
+      if (j.ok) { content = j.content; show(msgEl, true, 'Saved. It\u2019s live on the website now.'); return true; }
+      show(msgEl, false, errText(j)); return false;
+    }).catch(function(){ if (btn) btn.disabled = false; show(msgEl, false, 'Could not save. Check your connection and try again.'); return false; });
+  }
+  function field(label, value, opts){
+    opts = opts || {};
+    var input = opts.multiline ? h('textarea', {rows: opts.rows || 5}) : h('input', {type: opts.type || 'text'});
+    input.value = value == null ? '' : value;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    var lab = h('label', {'class': 'f'}, [label, input]);
+    lab.input = input;
+    return lab;
+  }
+  function check(label, on){
+    var input = h('input', {type: 'checkbox', checked: on});
+    var lab = h('label', {'class': 'chk'}, [input, label]);
+    lab.input = input;
+    return lab;
+  }
+  function panel(title, desc, open){
+    var body = h('div', {'class': 'body'}, desc ? [h('p', {'class': 'desc', text: desc})] : []);
+    var d = h('details', {'class': 'panel', open: open || null}, [h('summary', {text: title}), body]);
+    $('panels').appendChild(d);
+    return body;
+  }
+  function resize(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        var max = 1600, w = im.naturalWidth, hh = im.naturalHeight, s = Math.min(1, max / Math.max(w, hh));
+        var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(hh * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ b ? res(b) : rej(new Error('resize')); }, 'image/jpeg', 0.85);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('read')); };
+      im.src = url;
+    });
+  }
+  function upload(file){
+    return resize(file).then(function(blob){
+      return fetch('/api/images', {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'image/jpeg'}, body: blob});
+    }).then(function(r){ return r.json().then(function(j){ if (!j.url) throw new Error(j.error || 'upload'); return j.url; }); });
+  }
+  // A picture picker: shows the current picture, "Upload picture" and "Remove".
+  function picture(label, value){
+    var cur = value || '';
+    var wrap = h('div', {'class': 'img'});
+    var msg = status();
+    var fileIn = h('input', {type: 'file', accept: 'image/*', hidden: true});
+    function draw(){
+      wrap.textContent = '';
+      wrap.appendChild(h('strong', {text: label}));
+      wrap.appendChild(cur ? h('img', {src: cur, alt: ''}) : h('span', {'class': 'none', text: 'No picture'}));
+      wrap.appendChild(h('button', {'class': 'btn sec mini', type: 'button', text: cur ? 'Change picture' : 'Upload picture', onclick: function(){ fileIn.click(); }}));
+      if (cur) wrap.appendChild(h('button', {'class': 'btn del mini', type: 'button', text: 'Remove', onclick: function(){ cur = ''; draw(); }}));
+      wrap.appendChild(fileIn); wrap.appendChild(msg);
+    }
+    fileIn.addEventListener('change', function(){
+      var f = fileIn.files && fileIn.files[0]; if (!f) return;
+      msg.className = 'msg'; msg.textContent = 'Uploading\u2026';
+      upload(f).then(function(u){ cur = u; draw(); show(msg, true, 'Uploaded. Press Save to put it on the website.'); })
+        .catch(function(e){ show(msg, false, ERR[e.message] || 'Upload failed. Please try another picture.'); });
+      fileIn.value = '';
+    });
+    draw();
+    wrap.get = function(){ return cur; };
+    return wrap;
+  }
+  function sections(){ return (content.homepage && content.homepage.sections) || []; }
+  function sec(type){ return sections().find(function(s){ return s.type === type; }) || {}; }
+  var NAMES = {hero: 'Welcome banner (top)', services: 'Service Times', about: 'About Us', giving: 'Giving', visit: 'Visit Us (map)', contact: 'Contact Us',
+    events: 'Special Events', gallery: 'Photo Gallery', facebook: 'Recent Messages (Facebook)', text: 'Text block', youtube: 'YouTube video', cta: 'Button', cards: 'Cards'};
+  function secName(s){ var t = s.title || s.heading || ''; var n = NAMES[s.type] || s.type; return t && t !== n ? n + ' \u2014 ' + t : n; }
+
+  // ---------- Show on website ----------
+  function showOnWebsite(){
+    var body = panel('Show on website', 'Tick what should appear on the website. Use the arrows to change the order of the homepage. Press Save when you\u2019re done.', true);
+    var list = sections().map(function(s){ return {key: s.key, hidden: s.hidden === true, s: s}; });
+    var pages = (content.pages || []).map(function(p){ return {slug: p.slug, title: p.title, visible: p.visible !== false, show_in_menu: p.show_in_menu !== false}; });
+    var box = h('div'), pbox = h('div'), addBox = h('div', {'class': 'actions'});
+    var msg = status();
+    function draw(){
+      box.textContent = '';
+      list.forEach(function(it, i){
+        var c = h('input', {type: 'checkbox', checked: !it.hidden, onchange: function(){ it.hidden = !c.checked; row.className = 'vis' + (it.hidden ? ' off' : ''); }});
+        var row = h('div', {'class': 'vis' + (it.hidden ? ' off' : '')}, [c, h('span', {'class': 'name', text: secName(it.s)}),
+          h('button', {'class': 'btn sec mini', type: 'button', title: 'Move up', text: '\u2191', disabled: i === 0 || null, onclick: function(){ list.splice(i - 1, 0, list.splice(i, 1)[0]); draw(); }}),
+          h('button', {'class': 'btn sec mini', type: 'button', title: 'Move down', text: '\u2193', disabled: i === list.length - 1 || null, onclick: function(){ list.splice(i + 1, 0, list.splice(i, 1)[0]); draw(); }})]);
+        box.appendChild(row);
+      });
+      addBox.textContent = '';
+      ['events', 'gallery', 'facebook'].forEach(function(t){
+        if (list.some(function(it){ return it.s.type === t; })) return;
+        addBox.appendChild(h('button', {'class': 'btn sec mini', type: 'button', text: '+ Add ' + NAMES[t], onclick: function(){
+          save('layout', {add: [t], sections: list.map(function(it){ return {key: it.key, hidden: it.hidden}; })}, msg).then(function(ok){ if (ok) rebuild(); });
+        }}));
+      });
+      pbox.textContent = '';
+      if (!pages.length) pbox.appendChild(h('p', {'class': 'desc', text: 'No extra pages yet.'}));
+      pages.forEach(function(p){
+        var v = check('Show', p.visible), m = check('In menu', p.show_in_menu);
+        v.input.onchange = function(){ p.visible = v.input.checked; };
+        m.input.onchange = function(){ p.show_in_menu = m.input.checked; };
+        pbox.appendChild(h('div', {'class': 'vis'}, [h('span', {'class': 'name'}, [p.title, h('small', {text: '  /' + p.slug + '/'})]), v, m]));
+      });
+    }
+    draw();
+    body.appendChild(h('h3', {text: 'Homepage sections'}));
+    body.appendChild(box);
+    body.appendChild(addBox);
+    body.appendChild(h('h3', {text: 'Pages'}));
+    body.appendChild(pbox);
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save', onclick: function(){
+      save('layout', {sections: list.map(function(it){ return {key: it.key, hidden: it.hidden}; }), pages: pages.map(function(p){ return {slug: p.slug, visible: p.visible, show_in_menu: p.show_in_menu}; })}, msg, btn);
+    }});
+    body.appendChild(h('div', {'class': 'actions'}, [btn, msg]));
+  }
+
+  // ---------- Church details ----------
+  function details(){
+    var s = content.site || {};
+    var body = panel('Church details', 'Address, phone, email, Facebook link and service times. These show in the Service Times, Visit Us and Contact sections and the footer.');
+    var f = {
+      address_line1: field('Street address', s.address_line1), address_line2: field('City, province, postal code', s.address_line2),
+      phone_display: field('Phone', s.phone_display), email: field('Email', s.email, {type: 'email'}),
+      facebook_url: field('Facebook link', s.facebook_url, {type: 'url', placeholder: 'https://www.facebook.com/...'}), facebook_label: field('Facebook link text', s.facebook_label)
+    };
+    Object.keys(f).forEach(function(k){ body.appendChild(f[k]); });
+    var times = ((sec('services').services) || []).map(function(t){ return {day: t.day, time: t.time}; });
+    var tbox = h('div');
+    function draw(){
+      tbox.textContent = '';
+      times.forEach(function(t, i){
+        var d = h('input', {type: 'text', value: t.day, placeholder: 'Day (e.g. Sunday)', oninput: function(){ t.day = d.value; }});
+        var tm = h('input', {type: 'text', value: t.time, placeholder: 'Time (e.g. 10:00 am)', oninput: function(){ t.time = tm.value; }});
+        [d, tm].forEach(function(x){ x.style.cssText = 'padding:.55rem;border:1px solid #cdbba0;border-radius:6px;font:inherit'; });
+        tbox.appendChild(h('div', {'class': 'row', style: 'margin-bottom:.5rem'}, [d, tm, h('button', {'class': 'btn del mini', type: 'button', text: 'Remove', style: 'flex:0', onclick: function(){ times.splice(i, 1); draw(); }})]));
+      });
+    }
+    draw();
+    body.appendChild(h('h3', {text: 'Service times'}));
+    body.appendChild(tbox);
+    body.appendChild(h('button', {'class': 'btn sec mini', type: 'button', text: '+ Add a service time', onclick: function(){ times.push({day: '', time: ''}); draw(); }}));
+    var msg = status();
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save', onclick: function(){
+      var d = {services: times};
+      Object.keys(f).forEach(function(k){ d[k] = f[k].input.value; });
+      save('details', d, msg, btn);
+    }});
+    body.appendChild(h('div', {'class': 'actions'}, [btn, msg]));
+  }
+
+  // ---------- Welcome, About, Giving ----------
+  function homepageText(){
+    var body = panel('Welcome, About and Giving', 'The words and pictures on the homepage.');
+    var hero = sec('hero'), about = sec('about'), giving = sec('giving'), contact = sec('contact');
+    function block(title, editor, fields, extra){
+      body.appendChild(h('h3', {text: title}));
+      fields.forEach(function(x){ body.appendChild(x); });
+      var msg = status();
+      var btn = h('button', {'class': 'btn', type: 'button', text: 'Save ' + title, onclick: function(){ save(editor, extra(), msg, btn); }});
+      body.appendChild(h('div', {'class': 'actions', style: 'margin-bottom:1.6rem'}, [btn, msg]));
+    }
+    var ht = field('Big headline', hero.tagline), hx = field('Welcome text', hero.hero_text, {multiline: true, rows: 3}), hp = picture('Background photo', hero.hero_image), hs = check('Show service times in the banner', hero.show_times !== false);
+    block('Welcome banner', 'hero', [ht, hx, hp, hs], function(){ return {tagline: ht.input.value, hero_text: hx.input.value, hero_image: hp.get(), show_times: hs.input.checked}; });
+    var at = field('Heading', about.title), ab = field('About text (leave a blank line between paragraphs)', about.body, {multiline: true, rows: 7}), ap = picture('Photo (for example the pastor and his wife)', about.image), pl = field('Pastor name (shown in Contact Us)', contact.pastor_line);
+    block('About Us', 'about', [at, ab, ap, pl], function(){ return {title: at.input.value, body: ab.input.value, image: ap.get(), pastor_line: pl.input.value}; });
+    var gt = field('Heading', giving.title), gb = field('Giving text', giving.body, {multiline: true, rows: 4}), ge = field('e-Transfer email', giving.etransfer_email, {type: 'email'});
+    block('Giving', 'giving', [gt, gb, ge], function(){ return {title: gt.input.value, body: gb.input.value, etransfer_email: ge.input.value}; });
+  }
+
+  // ---------- Recent messages ----------
+  function messages(){
+    var s = sec('facebook');
+    var body = panel('Recent Messages (Facebook)', 'Paste the church\u2019s public Facebook Page link and its newest posts and Live videos will show on the website by themselves. (Facebook doesn\u2019t allow posts from Groups to be shown on websites, so this needs a Page.)');
+    var u = field('Facebook Page link', s.page_url, {type: 'url', placeholder: 'https://www.facebook.com/YourChurchPage'}), hd = field('Heading', s.heading || 'Recent Messages'), it = field('Short note (optional)', s.intro, {multiline: true, rows: 2});
+    [u, hd, it].forEach(function(x){ body.appendChild(x); });
+    var msg = status();
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save', onclick: function(){ save('messages', {page_url: u.input.value, heading: hd.input.value, intro: it.input.value}, msg, btn); }});
+    body.appendChild(h('div', {'class': 'actions'}, [btn, msg]));
+  }
+
+  function toLocal(iso){ var d = new Date(iso); if (!iso || isNaN(d)) return ''; var p = function(n){ return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  // ---------- Events ----------
+  function events(){
+    var body = panel('Special events', 'Add upcoming events. Events disappear from the website by themselves the day after they happen. Make sure Special Events is ticked in \u201cShow on website\u201d.');
+    var list = (content.events || []).map(function(e){ return {id: e.id, title: e.title, date: e.date, image: e.image, body: e.body, visible: e.visible !== false}; });
+    var box = h('div'), msg = status(), els = [];
+    function draw(){
+      box.textContent = ''; els = [];
+      if (!list.length) box.appendChild(h('p', {'class': 'desc', text: 'No events yet.'}));
+      list.forEach(function(e, i){
+        var t = field('Event title', e.title), d = field('Date and time', toLocal(e.date), {type: 'datetime-local'}), p = picture('Picture', e.image), b = field('Description', e.body, {multiline: true, rows: 3}), v = check('Show on website', e.visible);
+        els.push({e: e, t: t, d: d, p: p, b: b, v: v});
+        box.appendChild(h('div', {'class': 'item'}, [t, d, p, b, h('div', {'class': 'row'}, [v, h('span', {style: 'flex:0'}, [h('button', {'class': 'btn del mini', type: 'button', text: 'Remove event', onclick: function(){ collect(); list.splice(i, 1); draw(); }})])])]));
+      });
+    }
+    function collect(){ els.forEach(function(x){ x.e.title = x.t.input.value; var dv = x.d.input.value; x.e.date = dv ? new Date(dv).toISOString() : ''; x.e.image = x.p.get(); x.e.body = x.b.input.value; x.e.visible = x.v.input.checked; }); }
+    draw();
+    body.appendChild(box);
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save events', onclick: function(){ collect(); save('events', {events: list}, msg, btn); }});
+    body.appendChild(h('div', {'class': 'actions'}, [h('button', {'class': 'btn sec', type: 'button', text: '+ Add an event', onclick: function(){ collect(); list.push({title: '', date: '', image: '', body: '', visible: true}); draw(); }}), btn, msg]));
+  }
+
+  // ---------- Gallery ----------
+  function gallery(){
+    var body = panel('Photo gallery', 'Upload church photos. Make sure Photo Gallery is ticked in \u201cShow on website\u201d.');
+    var photos = ((content.gallery && content.gallery.photos) || []).map(function(p){ return {image: p.image, caption: p.caption || ''}; });
+    var grid = h('div', {'class': 'grid'}), msg = status();
+    function draw(){
+      grid.textContent = '';
+      if (!photos.length) grid.appendChild(h('p', {'class': 'desc', text: 'No photos yet.'}));
+      photos.forEach(function(p, i){
+        var c = h('input', {type: 'text', value: p.caption, placeholder: 'Caption (optional)', oninput: function(){ p.caption = c.value; }});
+        grid.appendChild(h('div', {'class': 'ph'}, [h('img', {src: p.image, alt: ''}), c, h('button', {'class': 'btn del mini', type: 'button', text: 'Remove', onclick: function(){ photos.splice(i, 1); draw(); }})]));
+      });
+    }
+    var fileIn = h('input', {type: 'file', accept: 'image/*', multiple: true, hidden: true});
+    fileIn.addEventListener('change', function(){
+      var files = Array.prototype.slice.call(fileIn.files || []); fileIn.value = '';
+      var n = 0; msg.className = 'msg'; msg.textContent = 'Uploading\u2026';
+      files.reduce(function(pr, f){ return pr.then(function(){ return upload(f).then(function(u){ photos.push({image: u, caption: ''}); n++; draw(); }); }); }, Promise.resolve())
+        .then(function(){ show(msg, true, n + ' photo(s) uploaded. Press Save gallery to put them on the website.'); })
+        .catch(function(e){ show(msg, false, (ERR[e.message] || 'An upload failed.') + ' ' + n + ' photo(s) uploaded.'); });
+    });
+    draw();
+    body.appendChild(grid);
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save gallery', onclick: function(){ save('gallery', {photos: photos}, msg, btn); }});
+    body.appendChild(h('div', {'class': 'actions'}, [h('button', {'class': 'btn sec', type: 'button', text: '+ Upload photos', onclick: function(){ fileIn.click(); }}), fileIn, btn, msg]));
+  }
+
+  // ---------- Pages ----------
+  function pagesPanel(){
+    var body = panel('Pages', 'Make extra pages, like Sunday School or Youth. Each page gets its own link in the menu.');
+    var list = (content.pages || []).map(function(p){ return {slug: p.slug, title: p.title, body: p.body, cover_image: p.cover_image, visible: p.visible !== false, show_in_menu: p.show_in_menu !== false, menu_order: p.menu_order}; });
+    var box = h('div'), msg = status(), els = [];
+    function draw(){
+      box.textContent = ''; els = [];
+      if (!list.length) box.appendChild(h('p', {'class': 'desc', text: 'No pages yet.'}));
+      list.forEach(function(p, i){
+        var t = field('Page title', p.title), c = picture('Top photo', p.cover_image), b = field('Page text (leave a blank line between paragraphs; ## makes a heading)', p.body, {multiline: true, rows: 8}), v = check('Show on website', p.visible), m = check('Show in menu', p.show_in_menu);
+        els.push({p: p, t: t, c: c, b: b, v: v, m: m});
+        box.appendChild(h('div', {'class': 'item'}, [p.slug ? h('p', {'class': 'desc'}, [h('a', {href: '/' + p.slug + '/', target: '_blank', rel: 'noopener', text: 'View /' + p.slug + '/'})]) : null, t, c, b,
+          h('div', {'class': 'row'}, [v, m, h('span', {style: 'flex:0'}, [h('button', {'class': 'btn del mini', type: 'button', text: 'Delete page', onclick: function(){ if (!confirm('Delete the page \u201c' + (p.title || 'Untitled') + '\u201d?')) return; collect(); list.splice(i, 1); draw(); }})])])]));
+      });
+    }
+    function collect(){ els.forEach(function(x){ x.p.title = x.t.input.value; x.p.cover_image = x.c.get(); x.p.body = x.b.input.value; x.p.visible = x.v.input.checked; x.p.show_in_menu = x.m.input.checked; }); }
+    draw();
+    body.appendChild(box);
+    var btn = h('button', {'class': 'btn', type: 'button', text: 'Save pages', onclick: function(){ collect(); save('pages', {pages: list}, msg, btn).then(function(ok){ if (ok) rebuild(); }); }});
+    body.appendChild(h('div', {'class': 'actions'}, [h('button', {'class': 'btn sec', type: 'button', text: '+ Add a page', onclick: function(){ collect(); list.push({slug: '', title: '', body: '', cover_image: '', visible: true, show_in_menu: true}); draw(); }}), btn, msg]));
+  }
+
+  // ---------- Manage staff (admins) ----------
+  function manageStaff(){
+    var body = panel('Manage staff', 'Who can use the Church Login, and what each person can change. Admins can change everything and manage staff.');
+    var holder = h('div'); body.appendChild(holder);
+    function load(){
+      api('/api/staff/admin').then(function(d){
+        holder.textContent = '';
+        if (d._status !== 200) { holder.appendChild(h('p', {'class': 'msg bad', text: errText(d)})); return; }
+        if (d.requests && d.requests.length) {
+          holder.appendChild(h('h3', {text: 'Access requests'}));
+          d.requests.forEach(function(r){
+            holder.appendChild(h('div', {'class': 'vis'}, [h('span', {'class': 'name'}, [(r.name ? r.name + ' \u2014 ' : '') + r.email, r.note ? h('small', {text: '  \u201c' + r.note + '\u201d'}) : null]),
+              h('button', {'class': 'btn mini', type: 'button', text: 'Approve', onclick: function(){ editor(d, -1, {emails: [r.email], name: r.name, title: '', admin: false}); }}),
+              h('button', {'class': 'btn del mini', type: 'button', text: 'Dismiss', onclick: function(){ api('/api/staff/admin', {method: 'POST', body: {action: 'dismiss', email: r.email}}).then(load); }})]));
+          });
+        }
+        holder.appendChild(h('h3', {text: 'Staff'}));
+        d.people.forEach(function(p, i){
+          var what = p.admin ? 'Admin \u2014 can change everything' : d.perms.filter(function(x){ return p[x.id]; }).map(function(x){ return x.label.replace(/ \(.*\)$/, ''); }).join(', ') || 'No editing access yet';
+          holder.appendChild(h('div', {'class': 'vis'}, [h('span', {'class': 'name'}, [p.name || p.emails[0], p.admin ? h('span', {'class': 'tag', text: 'Admin'}) : null, h('br'), h('small', {text: p.emails.join(', ') + ' \u00b7 ' + what})]),
+            h('button', {'class': 'btn sec mini', type: 'button', text: 'Edit', onclick: function(){ editor(d, i, p); }})]));
+        });
+        holder.appendChild(h('div', {'class': 'actions'}, [h('button', {'class': 'btn sec', type: 'button', text: '+ Add a person', onclick: function(){ editor(d, -1, {emails: [], name: '', title: '', admin: false}); }})]));
+        holder.appendChild(h('div', {id: 'staff-editor'}));
+      });
+    }
+    function editor(d, index, p){
+      var spot = document.getElementById('staff-editor'); spot.textContent = '';
+      var em = field('Gmail / Google email(s), separated by commas', (p.emails || []).join(', '), {type: 'text'}), nm = field('Name', p.name), tt = field('Role (optional)', p.title);
+      var ad = check('Admin (can change everything and manage staff)', !!p.admin);
+      var boxes = d.perms.map(function(x){ var c = check(x.label, !!p[x.id]); c.permId = x.id; return c; });
+      var permWrap = h('div', {'class': 'perms'}, boxes);
+      function sync(){ permWrap.style.opacity = ad.input.checked ? '.45' : '1'; boxes.forEach(function(b){ b.input.disabled = ad.input.checked; }); }
+      ad.input.onchange = sync; sync();
+      var msg = status();
+      var saveBtn = h('button', {'class': 'btn', type: 'button', text: 'Save person', onclick: function(){
+        var person = {emails: em.input.value, name: nm.input.value, title: tt.input.value, admin: ad.input.checked};
+        boxes.forEach(function(b){ person[b.permId] = b.input.checked; });
+        saveBtn.disabled = true;
+        api('/api/staff/admin', {method: 'POST', body: {action: 'save', index: index, person: person}}).then(function(j){ saveBtn.disabled = false; if (j.ok) load(); else show(msg, false, errText(j)); });
+      }});
+      var kids = [h('h3', {text: index >= 0 ? 'Edit ' + (p.name || 'person') : 'Add a person'}), em, nm, tt, ad, h('p', {'class': 'desc', text: 'What they can change:'}), permWrap, h('div', {'class': 'actions'}, [saveBtn,
+        index >= 0 ? h('button', {'class': 'btn del', type: 'button', text: 'Remove from staff', onclick: function(){ if (!confirm('Remove ' + (p.name || p.emails[0]) + ' from the staff list?')) return; api('/api/staff/admin', {method: 'POST', body: {action: 'remove', index: index}}).then(function(j){ if (j.ok) load(); else show(msg, false, errText(j)); }); }}) : null,
+        h('button', {'class': 'btn sec', type: 'button', text: 'Cancel', onclick: function(){ spot.textContent = ''; }}), msg])];
+      kids.forEach(function(k){ if (k) spot.appendChild(k); });
+      spot.className = 'item'; spot.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    load();
+  }
+
+  function rebuild(){
+    var open = Array.prototype.map.call(document.querySelectorAll('#panels details'), function(d){ return d.open; });
+    $('panels').textContent = '';
+    var P = me.perms;
+    if (P.show_on_website) showOnWebsite();
+    if (P.church_details) details();
+    if (P.homepage_text) homepageText();
+    if (P.events) events();
+    if (P.gallery) gallery();
+    if (P.pages) pagesPanel();
+    if (P.messages) messages();
+    if (me.isAdmin) manageStaff();
+    if (!$('panels').children.length) $('panels').appendChild(h('p', {'class': 'desc', text: 'You\u2019re signed in, but nothing has been switched on for you yet. Ask the pastor to tick what you can change in Manage Staff.'}));
+    Array.prototype.forEach.call(document.querySelectorAll('#panels details'), function(d, i){ if (open.length) d.open = !!open[i]; });
+  }
+
+  $('logout').addEventListener('click', function(){ api('/api/staff/logout', {method: 'POST', body: {}}).then(function(){ location.replace('/staff-login/'); }); });
+  Promise.all([api('/api/staff/me'), api('/api/content')]).then(function(r){
+    if (r[0]._status === 401) { location.replace('/staff-login/'); return; }
+    if (r[0]._status !== 200 || r[1]._status !== 200) { $('loaderr').textContent = 'The Church Login couldn\u2019t load. Please refresh the page.'; $('loaderr').hidden = false; return; }
+    me = r[0]; content = r[1];
+    $('who').textContent = 'Signed in as ' + me.name + (me.isAdmin ? ' (admin)' : '');
+    rebuild();
+  }).catch(function(){ $('loaderr').textContent = 'The Church Login couldn\u2019t load. Please check your connection and refresh.'; $('loaderr').hidden = false; });
+})();
+</script>
+</body>
+</html>

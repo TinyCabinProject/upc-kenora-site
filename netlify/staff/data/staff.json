@@ -1,0 +1,17 @@
+{
+  "_note": "Seed staff list. Used only until the first save in Manage Staff; after that the live list is kept in Netlify Blobs (store 'staff-portal', key 'staff'). Admins can edit everything and manage staff.",
+  "people": [
+    {
+      "emails": ["adam@calvarykenora.ca"],
+      "name": "Adam Martens",
+      "title": "Website",
+      "admin": true
+    },
+    {
+      "emails": ["upckenora@gmail.com"],
+      "name": "UPC of Kenora (Pastor Rob)",
+      "title": "Pastor",
+      "admin": true
+    }
+  ]
+}
