@@ -142,37 +142,7 @@ collections:
   - name: gallery
     label: "Photo Gallery"
     files:
-    
-  - name: pages
-    label: "Pages"
-    label_singular: "Page"
-    folder: content/pages
-    extension: md
-    format: frontmatter
-    create: true
-    delete: true
-    slug: "{{slug}}"
-    preview_path: "{{slug}}"
-    summary: "{{title}}"
-    sortable_fields: ["menu_order", "title"]
-    fields:
-      - {label: "Title", name: title, widget: string}
-      - {label: "URL slug (optional)", name: slug, widget: string, required: false, hint: "The page address, e.g. ministries for /ministries/. Leave blank to use the title."}
-      - {label: "Show in the top menu", name: show_in_menu, widget: boolean, default: true}
-      - {label: "Menu order", name: menu_order, widget: number, default: 10, value_type: int, hint: "Lower numbers appear first among your custom pages."}
-      - {label: "Cover photo (optional)", name: cover_image, widget: image, required: false}
-      - {label: "Page content", name: body, widget: markdown}
-      - label: "Picture gallery (optional)"
-        name: gallery
-        widget: list
-        required: false
-        summary: "{{fields.caption}}"
-        fields:
-          - {label: "Photo", name: image, widget: image}
-          - {label: "Caption", name: caption, widget: string, required: false}
-      - {label: "Sample page (delete this page once you add real ones)", name: sample, widget: boolean, default: false, required: false}
-
-  - name: gallery
+      - name: gallery
         label: "Gallery"
         file: content/gallery.json
         fields:

@@ -1,5 +1,43 @@
 // Zero-dependency static build: renders src/ + content/ into public/
 const fs = require('fs'), path = require('path');
+
+// Cheap YAML guard so a broken src/admin/config.yml cannot ship (Decap then fails with YAMLSyntaxError).
+function validateYamlFile(file) {
+  const rel = path.relative(__dirname, file) || file;
+  const text = fs.readFileSync(file, 'utf8');
+  if (text.includes('\t')) throw new Error(`${rel}: tabs are not allowed in YAML; use spaces`);
+  const lines = text.split(/\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const compact = lines[i].match(/^(\s*)- ([A-Za-z0-9_]+):\s*(.+)$/);
+    if (!compact) continue;
+    const rest = compact[3].trim();
+    if (rest === '' || rest === '|' || rest === '>') continue;
+    const dashCol = compact[1].length, keyCol = dashCol + 2;
+    for (let j = i + 1; j < lines.length; j++) {
+      const n = lines[j];
+      if (/^\s*$/.test(n) || /^\s*#/.test(n)) continue;
+      const indent = n.match(/^ */)[0].length;
+      if (indent <= dashCol) break;
+      if (/^\s*- /.test(n)) break;
+      if (/^\s*[A-Za-z0-9_]+:/.test(n) && indent !== keyCol) {
+        throw new Error(`${rel}:${j + 1}: bad indentation of a mapping entry (expected column ${keyCol} after "${compact[2]}" on line ${i + 1}, found ${indent})`);
+      }
+      break;
+    }
+  }
+  const names = [];
+  for (const line of lines) {
+    const m = line.match(/^  - name:\s*(.+)$/);
+    if (m) names.push(m[1].replace(/^['"]|['"]$/g, '').trim());
+  }
+  const seen = new Set();
+  for (const n of names) {
+    if (seen.has(n)) throw new Error(`${rel}: duplicate collection "${n}"`);
+    seen.add(n);
+  }
+}
+validateYamlFile(path.join(__dirname, 'src/admin/config.yml'));
+
 const rd = p => JSON.parse(fs.readFileSync(path.join(__dirname, p), 'utf8'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paras = s => String(s ?? '').split(/\n{2,}/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('\n');
