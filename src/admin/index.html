@@ -7,6 +7,15 @@
   <title>Church Website Editor</title>
   <style>
     #nl-badge-frame,#nl-hud-frame,iframe[title="Powered by Netlify"],iframe[title*="Powered by Netlify"]{display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important}
+    /* Decap hides the collection sidebar on narrow screens; keep a collection bar reachable on phones. */
+    .upc-admin-nav{display:none}
+    @media (max-width: 799px){
+      .upc-admin-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;position:fixed;top:0;left:0;right:0;z-index:99999;background:#2b2224;padding:.55rem .75rem;font:600 14px "Segoe UI",system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+      .upc-admin-nav a{color:#f3e3c3;text-decoration:none;white-space:nowrap}
+      .upc-admin-nav a:hover,.upc-admin-nav a:focus{color:#fff;text-decoration:underline}
+      body{padding-top:3.4rem}
+      #nc-root{padding-top:3.4rem}
+    }
   </style>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>
@@ -47,6 +56,13 @@
   </script>
 </head>
 <body>
+  <nav class="upc-admin-nav" aria-label="Website sections">
+    <a href="#/collections/homepage">Homepage</a>
+    <a href="#/collections/site">Site Text</a>
+    <a href="#/collections/events">Events</a>
+    <a href="#/collections/pages">Pages</a>
+    <a href="#/collections/gallery">Gallery</a>
+  </nav>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>

@@ -25,29 +25,6 @@ site_url: https://upckenora.netlify.app
 display_url: https://upckenora.netlify.app
 
 collections:
-  - name: site
-    label: "Site Text & Settings"
-    files:
-      - name: general
-        label: "Church Details & Footer"
-        file: content/site.json
-        fields:
-          - {label: "Church Name", name: church_name, widget: string}
-          - {label: "Short Name", name: short_name, widget: string}
-          - {label: "Denomination Text", name: denomination_text, widget: string}
-          - {label: "Denomination Link", name: denomination_url, widget: string}
-          - {label: "Address Line 1", name: address_line1, widget: string}
-          - {label: "Address Line 2", name: address_line2, widget: string}
-          - {label: "Phone (as shown)", name: phone_display, widget: string}
-          - {label: "Phone (for tap-to-call, e.g. +18074672876)", name: phone_link, widget: string}
-          - {label: "Email", name: email, widget: string}
-          - {label: "Facebook Link", name: facebook_url, widget: string}
-          - {label: "Facebook Link Label", name: facebook_label, widget: string}
-          - {label: "Footer Text", name: footer_text, widget: string}
-          - {label: "Footer Credit Text", name: credit_text, widget: string}
-          - {label: "Footer Credit Link", name: credit_url, widget: string}
-          - {label: "Church Login Link Label", name: login_label, widget: string, hint: "Discreet footer link to /admin/ so the church can sign in and edit the site."}
-
   - name: homepage
     label: "Homepage Sections"
     files:
@@ -173,6 +150,39 @@ collections:
                       - {label: "Text", name: text, widget: text, required: false}
                       - {label: "Photo (optional)", name: image, widget: image, required: false}
                       - {label: "Link (optional)", name: url, widget: string, required: false}
+              - label: "Facebook Feed"
+                name: facebook
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string, default: "Recent Messages"}
+                  - {label: "Intro (optional)", name: intro, widget: text, required: false}
+                  - {label: "Facebook Page URL", name: page_url, widget: string, hint: "The church's Facebook Page address, e.g. https://www.facebook.com/YourPage. A Page is required — groups and personal profiles will not show a feed."}
+                  - {label: "Height (pixels)", name: height, widget: number, default: 600, value_type: int, required: false}
+
+
+  - name: site
+    label: "Site Text & Settings"
+    files:
+      - name: general
+        label: "Church Details & Footer"
+        file: content/site.json
+        fields:
+          - {label: "Church Name", name: church_name, widget: string}
+          - {label: "Short Name", name: short_name, widget: string}
+          - {label: "Denomination Text", name: denomination_text, widget: string}
+          - {label: "Denomination Link", name: denomination_url, widget: string}
+          - {label: "Address Line 1", name: address_line1, widget: string}
+          - {label: "Address Line 2", name: address_line2, widget: string}
+          - {label: "Phone (as shown)", name: phone_display, widget: string}
+          - {label: "Phone (for tap-to-call, e.g. +18074672876)", name: phone_link, widget: string}
+          - {label: "Email", name: email, widget: string}
+          - {label: "Facebook Link", name: facebook_url, widget: string}
+          - {label: "Facebook Link Label", name: facebook_label, widget: string}
+          - {label: "Footer Text", name: footer_text, widget: string}
+          - {label: "Footer Credit Text", name: credit_text, widget: string}
+          - {label: "Footer Credit Link", name: credit_url, widget: string}
+          - {label: "Church Login Link Label", name: login_label, widget: string, hint: "Discreet footer link to /admin/ so the church can sign in and edit the site."}
 
   - name: events
     label: "Special Events"
@@ -338,6 +348,16 @@ collections:
                       - {label: "Text", name: text, widget: text, required: false}
                       - {label: "Photo (optional)", name: image, widget: image, required: false}
                       - {label: "Link (optional)", name: url, widget: string, required: false}
+              - label: "Facebook Feed"
+                name: facebook
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string, default: "Recent Messages"}
+                  - {label: "Intro (optional)", name: intro, widget: text, required: false}
+                  - {label: "Facebook Page URL", name: page_url, widget: string, hint: "The church's Facebook Page address, e.g. https://www.facebook.com/YourPage. A Page is required — groups and personal profiles will not show a feed."}
+                  - {label: "Height (pixels)", name: height, widget: number, default: 600, value_type: int, required: false}
+
       - {label: "Sample page (delete this page once you add real ones)", name: sample, widget: boolean, default: false, required: false}
 
   - name: gallery

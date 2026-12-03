@@ -229,6 +229,13 @@ function slugify(s) {
     .replace(/[^\w\s-]/g, '').trim().replace(/[_\s]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 }
 
+
+function facebookPageUrl(url) {
+  const u = String(url || '').trim();
+  if (!/^https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.com)\//i.test(u)) return '';
+  return u;
+}
+
 function youtubeEmbed(url) {
   const u = String(url || '').trim();
   const m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -426,6 +433,17 @@ function renderSection(s, ctx) {
       </form>
     </div>
   </div></section>`;
+    case 'facebook': {
+      const pageUrl = facebookPageUrl(s.page_url);
+      if (!pageUrl) return '';
+      const h = Math.min(2000, Math.max(200, parseInt(s.height, 10) || 600));
+      const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(pageUrl)}&tabs=timeline&width=500&height=${h}&small_header=false&adapt_container_width=true&hide_cover=false`;
+      return `${wrapOpen}<div class="wrap">
+    <h2>${esc(s.heading || 'Recent Messages')}</h2>
+    ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ''}
+    <div class="fb-feed"><iframe src="${esc(src)}" title="${esc(s.heading || 'Facebook feed')}" width="500" height="${h}" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+  </div></section>`;
+    }
     case 'youtube': {
       const src = youtubeEmbed(s.url);
       return `${wrapOpen}<div class="wrap narrow">
