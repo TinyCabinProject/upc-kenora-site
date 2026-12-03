@@ -29,13 +29,6 @@
       ]
     },
     {
-      "type": "events",
-      "nav_label": "Events",
-      "title": "Special Events",
-      "intro": "Join us for these upcoming gatherings.",
-      "empty_text": "No special events are scheduled right now. Please check back soon."
-    },
-    {
       "type": "gallery",
       "nav_label": "Gallery",
       "title": "Photo Gallery",
