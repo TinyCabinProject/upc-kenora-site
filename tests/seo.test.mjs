@@ -76,11 +76,21 @@ test('custom pages and the thank-you page have titles, canonicals and social tag
   assert.match(missing.html, /<meta name="robots" content="noindex">/);
 });
 
-test('google-site-verification is omitted until set, then rendered as a meta tag', () => {
+test('google-site-verification meta tag and HTML file are present when configured', () => {
+  const TOKEN = '5Jg73um0s70X1jbmeQl4COT6ZfKXy_LHl91JrArw6TY';
+  const TAG = `<meta name="google-site-verification" content="${TOKEN}" />`;
   const base = seed();
-  assert.doesNotMatch(createRenderer(base).home(), /google-site-verification/);
-  const withToken = createRenderer({ ...base, seo: { ...base.seo, google_site_verification: 'abc-verify-token' } }).home();
-  assert.match(withToken, /<meta name="google-site-verification" content="abc-verify-token">/);
+  assert.equal(base.seo.google_site_verification, TOKEN);
+  const home = createRenderer(base).home();
+  assert.ok(home.includes(TAG), 'exact Google HTML-tag snippet in <head>');
+  assert.match(home.split('</head>')[0], /google-site-verification/);
+  const empty = createRenderer({ ...base, seo: { ...base.seo, google_site_verification: '' } }).home();
+  assert.doesNotMatch(empty, /google-site-verification/);
+  const other = createRenderer({ ...base, seo: { ...base.seo, google_site_verification: 'abc-verify-token' } }).home();
+  assert.ok(other.includes('<meta name="google-site-verification" content="abc-verify-token" />'));
+  const file = new URL('../public/google18e229f41f4555d8.html', import.meta.url);
+  assert.ok(fs.existsSync(file));
+  assert.equal(fs.readFileSync(file, 'utf8'), 'google-site-verification: google18e229f41f4555d8.html');
 });
 
 test('robots.txt allows all and points at the sitemap; the site function serves a live sitemap', async () => {

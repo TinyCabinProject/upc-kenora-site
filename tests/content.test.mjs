@@ -39,7 +39,7 @@ test('homepage still renders every current section from the seed, footer links t
 test('the site function only takes GET and leaves api/staff/admin/static files alone', () => {
   assert.deepEqual(siteConfig.method, ['GET']);
   assert.equal(siteConfig.preferStatic, true);
-  for (const p of ['/api/*', '/staff/*', '/staff-login/*', '/admin/*', '/robots.txt']) assert.ok(siteConfig.excludedPath.includes(p), p);
+  for (const p of ['/api/*', '/staff/*', '/staff-login/*', '/admin/*', '/robots.txt', '/google18e229f41f4555d8.html']) assert.ok(siteConfig.excludedPath.includes(p), p);
   assert.ok(!siteConfig.excludedPath.includes('/sitemap.xml'));
 });
 
