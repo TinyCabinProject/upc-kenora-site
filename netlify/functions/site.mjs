@@ -24,7 +24,7 @@ export default async function handler(req) {
 
 export const config = {
   path: ['/', '/*'],
-  excludedPath: ['/api/*', '/staff', '/staff/*', '/staff-login', '/staff-login/*', '/admin', '/admin/*', '/images/*', '/.netlify/*'],
+  excludedPath: ['/api/*', '/staff', '/staff/*', '/staff-login', '/staff-login/*', '/admin', '/admin/*', '/images/*', '/.netlify/*', '/robots.txt', '/sitemap.xml'],
   method: ['GET'],
   preferStatic: true,
 };

@@ -17,7 +17,13 @@ test('homepage still renders every current section from the seed, footer links t
   const r = await site(req('/'));
   assert.equal(r.status, 200);
   const html = await r.text();
-  for (const id of ['top', 'services', 'about', 'giving', 'visit', 'contact']) assert.match(html, new RegExp(`id="${id}"`), id);
+  for (const id of ['top', 'about', 'giving', 'visit', 'contact']) assert.match(html, new RegExp(`id="${id}"`), id);
+  assert.match(html, /<ul class="hero-times">/);
+  assert.match(html, /Sunday Morning Service/);
+  assert.match(html, /Sunday Evening Service/);
+  assert.match(html, /Wednesday Bible Study/);
+  assert.doesNotMatch(html, /id="services"/);
+  assert.doesNotMatch(html, /<ul class="times">/);
   assert.match(html, /You are welcome here\./);
   assert.match(html, /409 Sixth St S/);
   assert.match(html, /<a href="\/staff-login\/">Church Login<\/a>/);
@@ -33,7 +39,7 @@ test('homepage still renders every current section from the seed, footer links t
 test('the site function only takes GET and leaves api/staff/admin/static files alone', () => {
   assert.deepEqual(siteConfig.method, ['GET']);
   assert.equal(siteConfig.preferStatic, true);
-  for (const p of ['/api/*', '/staff/*', '/staff-login/*', '/admin/*']) assert.ok(siteConfig.excludedPath.includes(p), p);
+  for (const p of ['/api/*', '/staff/*', '/staff-login/*', '/admin/*', '/robots.txt', '/sitemap.xml']) assert.ok(siteConfig.excludedPath.includes(p), p);
 });
 
 test('GET /api/content is public; POST needs a session and the right checkbox', async () => {
