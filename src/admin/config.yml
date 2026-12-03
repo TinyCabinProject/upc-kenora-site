@@ -29,14 +29,11 @@ collections:
     label: "Site Text & Settings"
     files:
       - name: general
-        label: "Header, Hero, Contact Details & Footer"
+        label: "Church Details & Footer"
         file: content/site.json
         fields:
           - {label: "Church Name", name: church_name, widget: string}
           - {label: "Short Name", name: short_name, widget: string}
-          - {label: "Hero Headline", name: tagline, widget: string}
-          - {label: "Hero Sub-text", name: hero_text, widget: string}
-          - {label: "Hero Background Photo (optional)", name: hero_image, widget: image, required: false}
           - {label: "Denomination Text", name: denomination_text, widget: string}
           - {label: "Denomination Link", name: denomination_url, widget: string}
           - {label: "Address Line 1", name: address_line1, widget: string}
@@ -50,46 +47,132 @@ collections:
           - {label: "Footer Credit Text", name: credit_text, widget: string}
           - {label: "Footer Credit Link", name: credit_url, widget: string}
           - {label: "Church Login Link Label", name: login_label, widget: string, hint: "Discreet footer link to /admin/ so the church can sign in and edit the site."}
-      - name: services
-        label: "Service Times"
-        file: content/services.json
+
+  - name: homepage
+    label: "Homepage Sections"
+    files:
+      - name: homepage
+        label: "Homepage"
+        file: content/homepage.json
         fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Intro", name: intro, widget: text}
-          - label: "Services"
-            name: services
+          - label: "Sections"
+            name: sections
             widget: list
-            fields:
-              - {label: "Day", name: day, widget: string}
-              - {label: "Time", name: time, widget: string}
-      - name: events_section
-        label: "Special Events Section Text"
-        file: content/events-section.json
-        fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Intro", name: intro, widget: text}
-          - {label: "Text When No Events", name: empty_text, widget: string}
-      - name: about
-        label: "About Us"
-        file: content/about.json
-        fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Text", name: body, widget: text}
-          - {label: "Photo (optional)", name: image, widget: image, required: false}
-      - name: giving
-        label: "Giving"
-        file: content/giving.json
-        fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Text", name: body, widget: text}
-          - {label: "e-Transfer Email", name: etransfer_email, widget: string}
-      - name: contact
-        label: "Contact Us"
-        file: content/contact.json
-        fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Intro", name: intro, widget: text}
-          - {label: "Pastor Line", name: pastor_line, widget: string}
+            hint: "Add, remove, or drag to reorder whole sections of the homepage. Each section can optionally appear in the top menu."
+            types:
+
+              - label: "Hero"
+                name: hero
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Headline", name: tagline, widget: string}
+                  - {label: "Sub-text", name: hero_text, widget: string, required: false}
+                  - {label: "Background photo (optional)", name: hero_image, widget: image, required: false}
+                  - {label: "Show service times in the hero", name: show_times, widget: boolean, default: true, required: false}
+              - label: "Text"
+                name: text
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string, required: false}
+                  - {label: "Text", name: body, widget: markdown}
+                  - {label: "Photo (optional)", name: image, widget: image, required: false}
+                  - {label: "Photo position", name: image_position, widget: select, options: ["left", "right"], default: "right", required: false}
+              - label: "Service Times"
+                name: services
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - label: "Services"
+                    name: services
+                    widget: list
+                    fields:
+                      - {label: "Day", name: day, widget: string}
+                      - {label: "Time", name: time, widget: string}
+              - label: "Special Events"
+                name: events
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Text when there are no events", name: empty_text, widget: string, required: false}
+                  - {label: "Events come from the Special Events collection.", name: hint, widget: hidden, default: "", required: false}
+              - label: "Photo Gallery"
+                name: gallery
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Text when there are no photos", name: empty_text, widget: string, required: false}
+                  - {label: "Photos come from the Photo Gallery collection.", name: hint, widget: hidden, default: "", required: false}
+              - label: "About / Pastor"
+                name: about
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Text", name: body, widget: markdown}
+                  - {label: "Photo (optional)", name: image, widget: image, required: false}
+              - label: "Giving"
+                name: giving
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Text", name: body, widget: markdown, required: false}
+                  - {label: "e-Transfer Email", name: etransfer_email, widget: string}
+              - label: "Contact Form"
+                name: contact
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Pastor Line", name: pastor_line, widget: string, required: false}
+              - label: "Visit / Map"
+                name: visit
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, default: "Visit Us"}
+              - label: "YouTube Video"
+                name: youtube
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, required: false}
+                  - {label: "YouTube URL", name: url, widget: string, hint: "A youtube.com or youtu.be link"}
+                  - {label: "Caption (optional)", name: caption, widget: string, required: false}
+              - label: "Call to Action"
+                name: cta
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string}
+                  - {label: "Text", name: body, widget: text, required: false}
+                  - {label: "Button label", name: button_label, widget: string}
+                  - {label: "Button link", name: button_url, widget: string, hint: "A page path like /ministries/ or a full URL"}
+              - label: "Cards Grid"
+                name: cards
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, required: false}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - label: "Cards"
+                    name: cards
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Title", name: title, widget: string}
+                      - {label: "Text", name: text, widget: text, required: false}
+                      - {label: "Photo (optional)", name: image, widget: image, required: false}
+                      - {label: "Link (optional)", name: url, widget: string, required: false}
 
   - name: events
     label: "Special Events"
@@ -109,7 +192,6 @@ collections:
       - {label: "Picture (optional)", name: image, widget: image, required: false}
       - {label: "Sample event (delete this event once you add real ones)", name: sample, widget: boolean, default: false, required: false}
 
-
   - name: pages
     label: "Pages"
     label_singular: "Page"
@@ -128,7 +210,7 @@ collections:
       - {label: "Show in the top menu", name: show_in_menu, widget: boolean, default: true}
       - {label: "Menu order", name: menu_order, widget: number, default: 10, value_type: int, hint: "Lower numbers appear first among your custom pages."}
       - {label: "Cover photo (optional)", name: cover_image, widget: image, required: false}
-      - {label: "Page content", name: body, widget: markdown}
+      - {label: "Page content", name: body, widget: markdown, required: false}
       - label: "Picture gallery (optional)"
         name: gallery
         widget: list
@@ -137,6 +219,125 @@ collections:
         fields:
           - {label: "Photo", name: image, widget: image}
           - {label: "Caption", name: caption, widget: string, required: false}
+      - label: "Extra sections (optional)"
+        name: sections
+        widget: list
+        required: false
+        hint: "Add the same kinds of blocks as the homepage (text, video, cards, events, and so on)."
+        types:
+
+              - label: "Hero"
+                name: hero
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Headline", name: tagline, widget: string}
+                  - {label: "Sub-text", name: hero_text, widget: string, required: false}
+                  - {label: "Background photo (optional)", name: hero_image, widget: image, required: false}
+                  - {label: "Show service times in the hero", name: show_times, widget: boolean, default: true, required: false}
+              - label: "Text"
+                name: text
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string, required: false}
+                  - {label: "Text", name: body, widget: markdown}
+                  - {label: "Photo (optional)", name: image, widget: image, required: false}
+                  - {label: "Photo position", name: image_position, widget: select, options: ["left", "right"], default: "right", required: false}
+              - label: "Service Times"
+                name: services
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - label: "Services"
+                    name: services
+                    widget: list
+                    fields:
+                      - {label: "Day", name: day, widget: string}
+                      - {label: "Time", name: time, widget: string}
+              - label: "Special Events"
+                name: events
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Text when there are no events", name: empty_text, widget: string, required: false}
+                  - {label: "Events come from the Special Events collection.", name: hint, widget: hidden, default: "", required: false}
+              - label: "Photo Gallery"
+                name: gallery
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Text when there are no photos", name: empty_text, widget: string, required: false}
+                  - {label: "Photos come from the Photo Gallery collection.", name: hint, widget: hidden, default: "", required: false}
+              - label: "About / Pastor"
+                name: about
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Text", name: body, widget: markdown}
+                  - {label: "Photo (optional)", name: image, widget: image, required: false}
+              - label: "Giving"
+                name: giving
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Text", name: body, widget: markdown, required: false}
+                  - {label: "e-Transfer Email", name: etransfer_email, widget: string}
+              - label: "Contact Form"
+                name: contact
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - {label: "Pastor Line", name: pastor_line, widget: string, required: false}
+              - label: "Visit / Map"
+                name: visit
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, default: "Visit Us"}
+              - label: "YouTube Video"
+                name: youtube
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, required: false}
+                  - {label: "YouTube URL", name: url, widget: string, hint: "A youtube.com or youtu.be link"}
+                  - {label: "Caption (optional)", name: caption, widget: string, required: false}
+              - label: "Call to Action"
+                name: cta
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Heading", name: heading, widget: string}
+                  - {label: "Text", name: body, widget: text, required: false}
+                  - {label: "Button label", name: button_label, widget: string}
+                  - {label: "Button link", name: button_url, widget: string, hint: "A page path like /ministries/ or a full URL"}
+              - label: "Cards Grid"
+                name: cards
+                widget: object
+                fields:
+                  - {label: "Menu label (optional)", name: nav_label, widget: string, required: false, hint: "If you fill this in, the section appears in the top menu. Leave blank to keep it off the menu."}
+                  - {label: "Section Title", name: title, widget: string, required: false}
+                  - {label: "Intro", name: intro, widget: text, required: false}
+                  - label: "Cards"
+                    name: cards
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Title", name: title, widget: string}
+                      - {label: "Text", name: text, widget: text, required: false}
+                      - {label: "Photo (optional)", name: image, widget: image, required: false}
+                      - {label: "Link (optional)", name: url, widget: string, required: false}
       - {label: "Sample page (delete this page once you add real ones)", name: sample, widget: boolean, default: false, required: false}
 
   - name: gallery
@@ -146,9 +347,6 @@ collections:
         label: "Gallery"
         file: content/gallery.json
         fields:
-          - {label: "Section Title", name: title, widget: string}
-          - {label: "Intro", name: intro, widget: text}
-          - {label: "Text When No Photos", name: empty_text, widget: string}
           - label: "Photos"
             name: photos
             widget: list

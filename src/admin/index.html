@@ -5,31 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Church Website Editor</title>
+  <style>
+    #nl-badge-frame,#nl-hud-frame,iframe[title="Powered by Netlify"],iframe[title*="Powered by Netlify"]{display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important}
+  </style>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>
   (function () {
-    var css = '.callOut,.netlifyLogo{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important;}';
-    function inject(doc) {
+    var identCss = '.callOut,.netlifyLogo{display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important;}';
+    function injectIdent(doc) {
       if (!doc) return;
       try {
         if (doc.getElementById('hide-netlify-brand')) return;
         var s = doc.createElement('style');
         s.id = 'hide-netlify-brand';
-        s.textContent = css;
+        s.textContent = identCss;
         (doc.head || doc.documentElement).appendChild(s);
       } catch (e) {}
     }
-    function hook(iframe) {
+    function hookIdent(iframe) {
       if (!iframe || iframe.getAttribute('data-brand-hooked')) return;
       iframe.setAttribute('data-brand-hooked', '1');
-      var go = function () { try { inject(iframe.contentDocument); } catch (e) {} };
+      var go = function () { try { injectIdent(iframe.contentDocument); } catch (e) {} };
       go();
       iframe.addEventListener('load', go);
       var n = 0, t = setInterval(function () { go(); if (++n > 60) clearInterval(t); }, 250);
     }
-    function scan() { hook(document.getElementById('netlify-identity-widget')); }
-    scan();
-    try { new MutationObserver(scan).observe(document.documentElement, {childList: true, subtree: true}); } catch (e) {}
+    function hideBadge() {
+      var nodes = document.querySelectorAll('#nl-badge-frame,#nl-hud-frame,iframe[title="Powered by Netlify"],iframe[title*="Powered by Netlify"]');
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].style.setProperty('display', 'none', 'important');
+        nodes[i].style.setProperty('visibility', 'hidden', 'important');
+        nodes[i].style.setProperty('pointer-events', 'none', 'important');
+        nodes[i].setAttribute('hidden', '');
+        nodes[i].setAttribute('aria-hidden', 'true');
+      }
+      hookIdent(document.getElementById('netlify-identity-widget'));
+    }
+    hideBadge();
+    try { new MutationObserver(hideBadge).observe(document.documentElement, {childList: true, subtree: true}); } catch (e) {}
   })();
   </script>
 </head>

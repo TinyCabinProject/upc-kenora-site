@@ -62,8 +62,9 @@ Do this in the box browser (app.netlify.com) or on the phone, on the new site:
 
 ## What the church can edit at /admin
 
-- **Site Text & Settings**: header/hero (including the hero photo of the church building — you can replace it), contact details, Facebook link, footer text, the “Website by Template House” credit (text + link), the discreet footer **Church Login** label, Service Times, Special Events section text, About Us (text + optional photo), Giving, and Contact Us. Changing the street address in these settings also updates the Visit Us map and the Get directions link (no separate map URL to edit).
-- **Pages**: add, edit, or delete full pages (for example Ministries, Youth, or Sunday School). Each page can have a title, optional URL slug, a cover photo, written content (with pictures in the text), and an optional picture gallery. Tick **Show in the top menu** and set **Menu order** to control the navigation. The seeded **Ministries** page is a marked sample — open Pages and delete or replace it.
+- **Homepage Sections**: add, remove, or drag to **reorder whole sections** of the homepage. Block types are Hero, Text (heading, writing, optional photo on the left or right), Service Times, Special Events (lists events from the Special Events collection), Photo Gallery (lists photos from the Photo Gallery collection), About / Pastor, Giving, Contact Form, Visit / Map, YouTube Video, Call to Action, and Cards Grid. Each block has an optional **Menu label** — fill it in to show that section in the top menu, or leave it blank to keep it off the menu.
+- **Site Text & Settings**: church name, address, phone, email, Facebook, footer text, the “Website by Template House” credit, and the discreet footer **Church Login** label. Changing the street address also updates the Visit Us map and the Get directions link.
+- **Pages**: add, edit, or delete full pages (for example Ministries, Youth, or Sunday School). Each page can have a title, optional URL slug, a cover photo, written content, a picture gallery, and the **same optional section blocks** as the homepage. Tick **Show in the top menu** and set **Menu order** to control the navigation. The seeded **Ministries** page is a marked sample — open Pages and delete or replace it.
 - **Special Events**: add / edit / delete with title, date & time, description, and an optional picture. The seeded event “Your next event here” is a marked sample — open Special Events and delete it. Past events (over 1 day old) drop off the site on the next rebuild.
 - **Photo Gallery**: add photos from a computer or phone, with captions; reorder or delete.
 
@@ -82,8 +83,8 @@ Do this in the box browser (app.netlify.com) or on the phone, on the new site:
 
 ## Notes
 
-- The hero uses a photo of the church building (with a dark burgundy overlay so the text stays readable). Replace it anytime in /admin → Header, Hero… → Hero Background Photo.
+- The hero uses a photo of the church building (with a dark burgundy overlay so the text stays readable). Replace it in /admin → Homepage Sections → Hero → Background photo.
 - The tap-to-call number is stored separately (`+18074672876`) from the displayed number.
 - The Visit Us map and Get directions link are built automatically from the church address in Site Text & Settings. Change the address there and both update on the next publish.
-- A discreet Church Login link in the footer goes to `/admin/`. Its label is editable in the same footer settings. Invite both `upckenora@gmail.com` and `adamakmartens@gmail.com` as Identity users so the church and Adam can sign in.
-- The Netlify Identity sign-in modal’s “Coded by Netlify” logo/link is hidden with CSS injected into the widget iframe. There is no “Powered by Netlify” badge on the site itself.
+- A discreet Church Login link in the footer goes to `/admin/`. Its label is editable in Church Details & Footer. Invite both `upckenora@gmail.com` and `adamakmartens@gmail.com` as Identity users so the church and Adam can sign in.
+- Netlify injects a “Powered by Netlify” badge (`#nl-badge-frame`, from `/.netlify/scripts/hud?variant=public`) on this Free-plan site. The site hides that frame with CSS and a small script. To turn the badge off in Netlify (no redeploy needed, but the setting may be locked on the Free plan until the project is on Personal or Pro): **Project configuration → General → Powered by Netlify badge**, then turn it off and save. The Identity sign-in modal’s “Coded by Netlify” logo is also hidden.

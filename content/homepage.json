@@ -1,0 +1,72 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "nav_label": "",
+      "tagline": "You are welcome here.",
+      "hero_text": "Join us for worship in Kenora, Ontario.",
+      "hero_image": "/images/uploads/church-building.jpg",
+      "show_times": true
+    },
+    {
+      "type": "services",
+      "nav_label": "Services",
+      "title": "Service Times",
+      "intro": "Come as you are. We would love to worship with you.",
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "10:00 am"
+        },
+        {
+          "day": "Sunday",
+          "time": "7:00 pm"
+        },
+        {
+          "day": "Wednesday",
+          "time": "7:00 pm"
+        }
+      ]
+    },
+    {
+      "type": "events",
+      "nav_label": "Events",
+      "title": "Special Events",
+      "intro": "Join us for these upcoming gatherings.",
+      "empty_text": "No special events are scheduled right now. Please check back soon."
+    },
+    {
+      "type": "gallery",
+      "nav_label": "Gallery",
+      "title": "Photo Gallery",
+      "intro": "A look at our church family.",
+      "empty_text": "Photos coming soon."
+    },
+    {
+      "type": "about",
+      "nav_label": "About",
+      "title": "About Us",
+      "body": "We are a warm, welcoming church family in Kenora, Ontario. Our pastor, Robert (Rob) Wittmeier, and his wife Ruth would love to meet you.\n\nWhether you are visiting for the first time or looking for a church home, you are welcome to join us for any service.",
+      "image": ""
+    },
+    {
+      "type": "giving",
+      "nav_label": "Giving",
+      "title": "Giving",
+      "body": "If you would like to give, you can send an e-Transfer to the email below. Thank you for your generosity.",
+      "etransfer_email": "upckenora@gmail.com"
+    },
+    {
+      "type": "visit",
+      "nav_label": "",
+      "title": "Visit Us"
+    },
+    {
+      "type": "contact",
+      "nav_label": "Contact",
+      "title": "Contact Us",
+      "intro": "We would love to hear from you. Send us a message or reach out directly.",
+      "pastor_line": "Pastor Robert Wittmeier"
+    }
+  ]
+}

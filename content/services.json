@@ -1,9 +1,0 @@
-{
-  "title": "Service Times",
-  "intro": "Come as you are. We would love to worship with you.",
-  "services": [
-    {"day": "Sunday", "time": "10:00 am"},
-    {"day": "Sunday", "time": "7:00 pm"},
-    {"day": "Wednesday", "time": "7:00 pm"}
-  ]
-}
