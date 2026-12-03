@@ -19,11 +19,6 @@
           "time": "10:00 am"
         },
         {
-          "day": "Sunday",
-          "time": "7:00 pm",
-          "hero_only": true
-        },
-        {
           "day": "Wednesday",
           "time": "7:00 pm"
         }
