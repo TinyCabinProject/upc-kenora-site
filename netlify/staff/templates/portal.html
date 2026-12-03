@@ -229,15 +229,17 @@ body{background:var(--cream)}
       facebook_url: field('Facebook link', s.facebook_url, {type: 'url', placeholder: 'https://www.facebook.com/...'}), facebook_label: field('Facebook link text', s.facebook_label)
     };
     Object.keys(f).forEach(function(k){ body.appendChild(f[k]); });
-    var times = ((sec('services').services) || []).map(function(t){ return {day: t.day, time: t.time}; });
+    var times = ((sec('services').services) || []).map(function(t){ return {day: t.day, time: t.time, hero_only: t.hero_only === true}; });
     var tbox = h('div');
     function draw(){
       tbox.textContent = '';
       times.forEach(function(t, i){
         var d = h('input', {type: 'text', value: t.day, placeholder: 'Day (e.g. Sunday)', oninput: function(){ t.day = d.value; }});
         var tm = h('input', {type: 'text', value: t.time, placeholder: 'Time (e.g. 10:00 am)', oninput: function(){ t.time = tm.value; }});
+        var ho = h('input', {type: 'checkbox', onchange: function(){ t.hero_only = ho.checked; }}); ho.checked = t.hero_only === true;
+        var hol = h('label', {style: 'flex:0 0 auto;font-size:.85rem;white-space:nowrap'}, [ho, document.createTextNode(' Top banner only')]);
         [d, tm].forEach(function(x){ x.style.cssText = 'padding:.55rem;border:1px solid #cdbba0;border-radius:6px;font:inherit'; });
-        tbox.appendChild(h('div', {'class': 'row', style: 'margin-bottom:.5rem'}, [d, tm, h('button', {'class': 'btn del mini', type: 'button', text: 'Remove', style: 'flex:0', onclick: function(){ times.splice(i, 1); draw(); }})]));
+        tbox.appendChild(h('div', {'class': 'row', style: 'margin-bottom:.5rem'}, [d, tm, hol, h('button', {'class': 'btn del mini', type: 'button', text: 'Remove', style: 'flex:0', onclick: function(){ times.splice(i, 1); draw(); }})]));
       });
     }
     draw();

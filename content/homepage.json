@@ -20,7 +20,8 @@
         },
         {
           "day": "Sunday",
-          "time": "7:00 pm"
+          "time": "7:00 pm",
+          "hero_only": true
         },
         {
           "day": "Wednesday",

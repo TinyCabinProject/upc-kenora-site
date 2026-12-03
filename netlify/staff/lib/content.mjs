@@ -104,7 +104,7 @@ export function applyEdit(c, editor, d) {
       site.facebook_label = line(d.facebook_label, 80) || 'Join us on Facebook';
       const changed = ['site'];
       if (Array.isArray(d.services)) {
-        const list = d.services.slice(0, 20).map((s) => ({ day: line(s && s.day, 40), time: line(s && s.time, 60) })).filter((s) => s.day || s.time);
+        const list = d.services.slice(0, 20).map((s) => ({ day: line(s && s.day, 40), time: line(s && s.time, 60), ...(s && (s.hero_only === true || s.hero_only === 'true') ? { hero_only: true } : {}) })).filter((s) => s.day || s.time);
         ensureSection(secs, 'services', { nav_label: 'Services', title: 'Service Times', intro: '' }).services = list;
         changed.push('homepage');
       }
